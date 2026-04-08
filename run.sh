@@ -1,0 +1,1 @@
+java -Duser.timezone=GMT+7 -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -Xms4g -Xmx4g -cp "/opt/webmvc-test/extracted-app" org.springframework.boot.loader.launch.JarLauncher

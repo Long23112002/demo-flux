@@ -1,0 +1,30 @@
+server:
+  port: 8081
+  netty:
+    connection-timeout: 200
+    idle-timeout: 200
+    max-keep-alive-requests: 1000
+    initial-buffer-size: 512B
+    max-initial-line-length: 8KB
+
+spring:
+  application:
+    name: demo-webflux
+  messages:
+    basename: messages/messages, messages/errors/messages, messages/validations/messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+    use-code-as-default-message: false
+    cache-duration: -1
+
+  r2dbc:
+    url: r2dbc:mariadb://localhost:3306/test
+    username: root
+    password: 123456
+    # password: b5fe5bde4781e44f97859bbdb223bc45b4b8e27772c7ea3a2c2ca9603c0d6b0e
+    # password: 123456
+    pool:
+      enabled: true
+      max-size: 500
+  main:
+    allow-bean-definition-overriding: true

@@ -1,0 +1,75 @@
+version: '3.3'
+services:
+  mariadb:
+    image: mariadb:10.11 # fix issues when upgrading using: mysql_upgrade -u root -p
+    restart: unless-stopped
+    networks:
+      - meme
+    volumes:
+      - meme-mariadb:/var/lib/mysql:rw
+    environment:
+      - MYSQL_ROOT_PASSWORD=b5fe5bde4781e44f97859bbdb223bc45b4b8e27772c7ea3a2c2ca9603c0d6b0e
+      - MYSQL_DATABASE=meme
+    command: --innodb-buffer-pool-size=2G
+      --innodb-buffer-pool-instances=4
+      --innodb-read-io-threads=4
+      --innodb-write-io-threads=4
+      --innodb-io-capacity=10000
+      --innodb-io-capacity-max=20000
+      --innodb-flush-method=O_DIRECT
+      --innodb-flush-log-at-trx-commit=2
+      --innodb-log-file-size=256M
+      --max-connections=5000
+      --max-connect-errors=1000000
+      --query-cache-type=0
+      --query-cache-size=0
+      --join-buffer-size=512K
+      --sort-buffer-size=512K
+      --read-rnd-buffer-size=256K
+      --tmp-table-size=64M
+      --max-heap-table-size=64M
+      --thread-cache-size=100
+      --table-open-cache=2048
+      --table-definition-cache=1024
+      --open-files-limit=65535
+      --wait-timeout=600
+      --interactive-timeout=600
+      --slow-query-log=0
+      --general-log=0
+      --log-bin=0
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --event-scheduler=ON
+    ports:
+      - '3306:3306'
+
+  redis:
+    image: redis:6.2-alpine
+    restart: unless-stopped
+    networks:
+      - meme
+    ports:
+      - '6379:6379'
+    command: redis-server
+      --save ""
+      --appendonly no
+      --maxmemory 4gb
+      --maxmemory-policy allkeys-lru
+      --maxclients 10000
+      --tcp-keepalive 60
+      --tcp-backlog 511
+      --databases 16
+      --loglevel warning
+      --requirepass 6Fp4z~MyxVnAQ!
+    volumes:
+      - cache:/data
+
+networks:
+  meme:
+    driver: bridge
+
+volumes:
+  cache:
+    driver: local
+  meme-mariadb:
+    driver: local

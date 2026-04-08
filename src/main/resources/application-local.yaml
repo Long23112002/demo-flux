@@ -1,0 +1,10 @@
+logging:
+  level:
+    io.netty: DEBUG
+    io.r2dbc.pool: DEBUG
+    io.r2dbc.spi: DEBUG
+    org.springframework.r2dbc.core: DEBUG
+
+spring:
+  jpa:
+    show-sql: true
